@@ -17,8 +17,13 @@ Preferred communication style: Simple, everyday language.
 - Updated social media links with correct LinkedIn and GitHub profiles
 - Modified skills sections to include AI Agents, GitHub Copilot, Android development technologies
 - Updated experience section with Microsoft Software Engineer roles and achievements
-- Updated awards section with PyCon Hong Kong speaker, Microsoft certifications, ICMP regionalist
 - Updated statistics to show 12000+ students mentored and 500K+ audience reached
+- Added emojis to experience section tabs and enhanced hero section animations
+- Created company logo marquee above about section
+- Updated profile picture to use personal photo in circular format
+- Updated About Me section to focus on game and web development
+- Set name display to single line with responsive design
+- Removed Awards section from portfolio
 
 ## System Architecture
 

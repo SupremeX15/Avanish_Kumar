@@ -5,7 +5,6 @@ import CompanyMarquee from "@/components/company-marquee";
 import AboutSection from "@/components/about-section";
 import ProjectsSection from "@/components/projects-section";
 import ExperienceSection from "@/components/experience-section";
-import AwardsSection from "@/components/awards-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
@@ -28,7 +27,6 @@ export default function Home() {
         <AboutSection />
         <ProjectsSection />
         <ExperienceSection />
-        <AwardsSection />
         <ContactSection />
       </main>
       <Footer />
