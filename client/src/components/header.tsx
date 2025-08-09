@@ -13,7 +13,6 @@ export default function Header() {
     { href: "#about", label: "About" },
     { href: "#projects", label: "Projects" },
     { href: "#experience", label: "Experience" },
-    { href: "#awards", label: "Awards" },
     { href: "#contact", label: "Contact" },
   ];
 
