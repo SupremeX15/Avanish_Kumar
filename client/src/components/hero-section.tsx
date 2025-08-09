@@ -10,7 +10,7 @@ export default function HeroSection() {
   const isVisible = useIntersectionObserver(sectionRef);
   
   const typewriterText = useTypewriter({
-    texts: ["Game Developer", "Web Developer"],
+    texts: ["Game Developer", "Web Developer", "AI & Tech"],
     speed: 100,
     delayBetweenTexts: 2000,
     deleteSpeed: 50,
@@ -66,8 +66,8 @@ export default function HeroSection() {
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
-              Crafting exceptional digital experiences with modern technologies. 
-              Passionate about clean code, innovative solutions, and bringing ideas to life.
+              Building AI Agents, Content Creator helping 500K+ audience land tech jobs, 
+              Mentored 12000+ students since 2020
             </motion.p>
             
             <motion.div

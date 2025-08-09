@@ -1,12 +1,24 @@
-# Portfolio Website with Contact Management
+# Portfolio Website for Avanish Kumar
 
 ## Overview
 
-This is a modern, minimalist portfolio website built with React and TypeScript, featuring a professional black, grey, and gradient color scheme. The application serves as a personal portfolio showcase with multiple sections including hero, about, projects, experience, awards, and contact functionality. The website includes a full-stack architecture with a Node.js/Express backend for handling contact form submissions and data persistence.
+This is a modern, minimalist portfolio website built with React and TypeScript for Avanish Kumar, featuring a professional black, grey, and gradient color scheme. The application serves as a personal portfolio showcase highlighting his work as a Software Engineer at Microsoft, AI Agent developer, and Content Creator helping 500K+ audience. The website includes a full-stack architecture with a Node.js/Express backend for handling contact form submissions and data persistence.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Recent Changes
+
+- Updated hero section with typing animation for "Game Developer", "Web Developer", "AI & Tech"
+- Updated personal information to reflect Microsoft experience and AI Agent work
+- Added coding profiles section with links to GitHub, CodeChef, GeeksforGeeks, LeetCode, StopStalk
+- Updated contact information with correct email addresses
+- Updated social media links with correct LinkedIn and GitHub profiles
+- Modified skills sections to include AI Agents, GitHub Copilot, Android development technologies
+- Updated experience section with Microsoft Software Engineer roles and achievements
+- Updated awards section with PyCon Hong Kong speaker, Microsoft certifications, ICMP regionalist
+- Updated statistics to show 12000+ students mentored and 500K+ audience reached
 
 ## System Architecture
 

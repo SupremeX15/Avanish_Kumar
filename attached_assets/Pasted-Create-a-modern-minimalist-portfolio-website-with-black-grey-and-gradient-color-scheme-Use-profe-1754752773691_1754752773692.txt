@@ -1,0 +1,39 @@
+Create a modern, minimalist portfolio website with black, grey, and gradient color scheme. Use professional sans-serif fonts with proper hierarchy and clean typography.
+
+REQUIRED SECTIONS:
+1. Hero Section - Name: Kushal Vijay, Title: Software Engineer 2 @Microsoft | 275K Instagram | Public Speaker | AI & Tech Content Creator, Tagline: "Building AI Agents, Content Creator helping 500K+ audience land tech jobs, Mentored 12000+ students since 2020" with hero-portrait.jpg image on right side. Add gradient background and floating particle effects.
+
+2. About Me Section - Content: "Software Engineer and Content Creator passionate about AI Agents, Android Development, and helping others grow in tech. Currently exploring building AI Agents from scratch and using scalable SaaS solutions. Active community participant organizing seminars, workshops, and hackathons." Skills: AI Agents, GitHub Copilot, Python, C++, Java, Kotlin, Android SDK, Django, Flask, Microservices, Azure, AWS, SQL, NoSQL. Use about-workspace.jpg as background with fade-in animations.
+
+3. Projects Section - Feature project-showcase.jpg prominently. Add grid layout with hover effects for coding profiles: GitHub (github.com/KushalVijay), CodeChef, GeeksforGeeks, LeetCode, StopStalk.
+
+4. Experience Section - Microsoft Software Engineer 2 (March 2024-Present): Improved First Login Boot Performance 35-40%, Shipped App Boot Infrastructure. Microsoft Software Engineer (July 2021-March 2024): Enhanced Sign-In for 100M+ users, Led rebranding effort. StackGuardian Backend Intern (Aug 2020-April 2021): Led Architecture Design, Built Microservices. Other roles: Educative Educator, Microsoft Intern, Google Code-in Mentor.
+
+5. Awards/Achievements Section - Speaker at PyCon Hong Kong 2022, Microsoft Azure Fundamentals Certified, Microsoft Hackathon 2020 Winner, Google Cloud Platform Certified, ICPC Regionalist.
+
+6. Contact Section - Email: vijaykushal8118@gmail.com, Business: kushalvijay.business@gmail.com. Clean contact form with floating labels.
+
+DESIGN REQUIREMENTS:
+- Color palette: Deep black, charcoal, slate gray, light gray, white
+- Gradients: Black to dark gray for hero, subtle gray for cards
+- Typography: Inter or Poppins font family with weights 300-700
+- Responsive design: Mobile-first approach with proper breakpoints
+- Light/dark mode toggle with smooth transitions
+- Social media links in header and footer: LinkedIn (linkedin.com/in/kushalvijay), Instagram (275K followers), GitHub (github.com/KushalVijay)
+
+ANIMATIONS & EFFECTS:
+- Scroll animations with Intersection Observer
+- Floating background elements
+- Smooth hover transitions on buttons and cards
+- Loading states and micro-interactions
+- Cursor effects and scroll progress indicator
+
+TECHNICAL SPECS:
+- Semantic HTML with proper accessibility
+- CSS Grid/Flexbox for layouts
+- WebP images with lazy loading
+- Smooth scrolling navigation
+- Fixed header with blur effect
+- Mobile hamburger menu
+
+Make it professional, elegant, and performance-optimized with excellent user experience.

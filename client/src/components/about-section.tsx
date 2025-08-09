@@ -15,8 +15,9 @@ export default function AboutSection() {
   };
 
   const skills = {
-    frontend: ["React", "Vue.js", "TypeScript"],
-    backend: ["Node.js", "Python", "MongoDB"]
+    ai_tech: ["AI Agents", "GitHub Copilot", "Python", "C++"],
+    development: ["Java", "Kotlin", "Android SDK", "Django", "Flask"],
+    cloud_data: ["Azure", "AWS", "SQL", "NoSQL", "Microservices"]
   };
 
   return (
@@ -51,20 +52,20 @@ export default function AboutSection() {
           >
             <h2 className="text-4xl font-bold mb-6">About Me</h2>
             <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              I'm a passionate web developer with over 5 years of experience creating digital solutions that make a difference. 
-              My journey in technology started with curiosity and has evolved into a dedicated career focused on innovation and excellence.
+              Software Engineer and Content Creator passionate about AI Agents, Android Development, and helping others grow in tech. 
+              Currently exploring building AI Agents from scratch and using scalable SaaS solutions.
             </p>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              I specialize in full-stack development, with expertise in modern JavaScript frameworks, responsive design, 
-              and performance optimization. I believe in writing clean, maintainable code and creating user experiences that delight.
+              Active community participant organizing seminars, workshops, and hackathons. 
+              Dedicated to empowering the next generation of tech professionals through mentorship and educational content.
             </p>
 
             {/* Skills */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
               <div className="bg-card p-4 rounded-lg shadow">
-                <h4 className="font-semibold mb-2">Frontend</h4>
+                <h4 className="font-semibold mb-2">AI & Tech</h4>
                 <div className="flex flex-wrap gap-2">
-                  {skills.frontend.map((skill) => (
+                  {skills.ai_tech.map((skill: string) => (
                     <span
                       key={skill}
                       className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded"
@@ -75,12 +76,25 @@ export default function AboutSection() {
                 </div>
               </div>
               <div className="bg-card p-4 rounded-lg shadow">
-                <h4 className="font-semibold mb-2">Backend</h4>
+                <h4 className="font-semibold mb-2">Development</h4>
                 <div className="flex flex-wrap gap-2">
-                  {skills.backend.map((skill) => (
+                  {skills.development.map((skill: string) => (
                     <span
                       key={skill}
                       className="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-card p-4 rounded-lg shadow">
+                <h4 className="font-semibold mb-2">Cloud & Data</h4>
+                <div className="flex flex-wrap gap-2">
+                  {skills.cloud_data.map((skill: string) => (
+                    <span
+                      key={skill}
+                      className="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs px-2 py-1 rounded"
                     >
                       {skill}
                     </span>

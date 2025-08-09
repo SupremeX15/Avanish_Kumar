@@ -26,63 +26,43 @@ export default function ProjectsSection() {
   const projects: Project[] = [
     {
       id: 1,
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with React, Node.js, and Stripe integration. Features include user authentication, product management, and order processing.",
-      image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
-      tags: ["React", "Node.js", "MongoDB"],
+      title: "AI Agent Framework",
+      description: "Built from scratch AI Agent framework using Python and modern ML libraries. Features autonomous decision making, natural language processing, and scalable architecture.",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
+      tags: ["Python", "AI", "Machine Learning"],
       category: "web",
-      demoUrl: "#",
-      codeUrl: "#"
+      demoUrl: "https://github.com/AvanishKumar",
+      codeUrl: "https://github.com/AvanishKumar"
     },
     {
       id: 2,
-      title: "Task Management App",
-      description: "React Native mobile application for productivity management with real-time synchronization, notifications, and team collaboration features.",
-      image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
-      tags: ["React Native", "Firebase", "Redux"],
+      title: "Android Learning Platform",
+      description: "Comprehensive Android development learning platform with Kotlin examples, SDK tutorials, and hands-on projects for students.",
+      image: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
+      tags: ["Kotlin", "Android SDK", "Java"],
       category: "mobile",
       demoUrl: "#",
-      codeUrl: "#"
+      codeUrl: "https://github.com/AvanishKumar"
     },
     {
       id: 3,
-      title: "Analytics Dashboard",
-      description: "Real-time data visualization platform built with Vue.js and D3.js. Features interactive charts, custom filters, and export capabilities.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
-      tags: ["Vue.js", "D3.js", "TypeScript"],
+      title: "Microservices Architecture",
+      description: "Scalable microservices architecture implementation with Django, Flask, and cloud deployment on Azure and AWS platforms.",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
+      tags: ["Django", "Flask", "Microservices"],
       category: "web",
       demoUrl: "#",
-      codeUrl: "#"
+      codeUrl: "https://github.com/AvanishKumar"
     },
     {
       id: 4,
-      title: "Social Media Platform",
-      description: "Complete UI/UX design and frontend development for a modern social media platform with emphasis on user engagement and accessibility.",
-      image: "https://images.unsplash.com/photo-1586717799252-bd134ad00e26?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
-      tags: ["Figma", "React", "Tailwind"],
-      category: "ui",
-      demoUrl: "#",
-      codeUrl: "#"
-    },
-    {
-      id: 5,
-      title: "Corporate Website",
-      description: "Professional corporate website with CMS integration, SEO optimization, and multilingual support for international business presence.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
-      tags: ["Next.js", "Strapi", "PostgreSQL"],
+      title: "Coding Profiles Hub",
+      description: "Centralized dashboard connecting all coding profiles and achievements across multiple competitive programming platforms.",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
+      tags: ["GitHub", "CodeChef", "LeetCode"],
       category: "web",
-      demoUrl: "#",
-      codeUrl: "#"
-    },
-    {
-      id: 6,
-      title: "Fitness Tracker",
-      description: "Health and fitness tracking application with workout plans, progress monitoring, and social features to motivate users towards their goals.",
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500",
-      tags: ["Flutter", "Firebase", "HealthKit"],
-      category: "mobile",
-      demoUrl: "#",
-      codeUrl: "#"
+      demoUrl: "https://github.com/AvanishKumar",
+      codeUrl: "https://github.com/AvanishKumar"
     }
   ];
 
@@ -154,60 +134,87 @@ export default function ProjectsSection() {
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="wait">
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card className="hover-lift bg-card overflow-hidden shadow-lg">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover"
-                    loading="lazy"
-                  />
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                    <p className="text-muted-foreground mb-4">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`text-xs px-2 py-1 rounded ${getTagColor(tag)}`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex space-x-4">
-                      <a
-                        href={project.demoUrl}
-                        className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors flex items-center"
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          {filteredProjects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <Card className="hover-lift bg-card overflow-hidden shadow-lg">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-48 object-cover"
+                  loading="lazy"
+                />
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+                  <p className="text-muted-foreground mb-4">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`text-xs px-2 py-1 rounded ${getTagColor(tag)}`}
                       >
-                        <ExternalLink className="w-4 h-4 mr-1" />
-                        Demo
-                      </a>
-                      <a
-                        href={project.codeUrl}
-                        className="text-muted-foreground hover:text-foreground transition-colors flex items-center"
-                      >
-                        <Github className="w-4 h-4 mr-1" />
-                        Code
-                      </a>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex space-x-4">
+                    <a
+                      href={project.demoUrl}
+                      className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors flex items-center"
+                    >
+                      <ExternalLink className="w-4 h-4 mr-1" />
+                      Demo
+                    </a>
+                    <a
+                      href={project.codeUrl}
+                      className="text-muted-foreground hover:text-foreground transition-colors flex items-center"
+                    >
+                      <Github className="w-4 h-4 mr-1" />
+                      Code
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </div>
+
+        {/* Coding Profiles Section */}
+        <motion.div
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          <h3 className="text-3xl font-bold mb-8">Coding Profiles</h3>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl mx-auto">
+            {[
+              { name: "GitHub", url: "https://github.com/AvanishKumar", color: "bg-gray-800 dark:bg-gray-700" },
+              { name: "CodeChef", url: "#", color: "bg-yellow-600" },
+              { name: "GeeksforGeeks", url: "#", color: "bg-green-600" },
+              { name: "LeetCode", url: "#", color: "bg-orange-600" },
+              { name: "StopStalk", url: "#", color: "bg-blue-600" }
+            ].map((profile, index) => (
+              <motion.a
+                key={profile.name}
+                href={profile.url}
+                className={`${profile.color} text-white p-4 rounded-lg hover:opacity-80 transition-opacity text-center font-medium`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
+              >
+                {profile.name}
+              </motion.a>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

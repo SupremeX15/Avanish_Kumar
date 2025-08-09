@@ -22,33 +22,43 @@ export default function ExperienceSection() {
   const experiences: Experience[] = [
     {
       id: 1,
-      title: "Senior Full-Stack Developer",
-      company: "TechCorp Solutions",
-      period: "2022 - Present",
-      description: "Leading development of enterprise-level web applications, mentoring junior developers, and implementing best practices for scalable architecture.",
-      technologies: ["React", "Node.js", "AWS"],
+      title: "Software Engineer 2",
+      company: "Microsoft",
+      period: "March 2024 - Present",
+      description: "Improved First Login Boot Performance 35-40%, Shipped App Boot Infrastructure for enhanced user experience.",
+      technologies: ["C++", "Azure", "Performance Optimization"],
       icon: <Code className="w-6 h-6 text-white" />,
       color: "bg-blue-500"
     },
     {
       id: 2,
-      title: "Full-Stack Developer",
-      company: "Digital Innovations Ltd",
-      period: "2020 - 2022",
-      description: "Developed and maintained multiple client projects, specialized in e-commerce solutions and API integrations with focus on performance optimization.",
-      technologies: ["Vue.js", "Laravel", "MySQL"],
+      title: "Software Engineer",
+      company: "Microsoft",
+      period: "July 2021 - March 2024",
+      description: "Enhanced Sign-In experience for 100M+ users, Led comprehensive rebranding effort across multiple platforms.",
+      technologies: ["Java", "Azure", "Microservices"],
       icon: <Laptop className="w-6 h-6 text-white" />,
       color: "bg-green-500"
     },
     {
       id: 3,
-      title: "Frontend Developer",
-      company: "StartupTech Inc",
-      period: "2019 - 2020",
-      description: "Built responsive web applications and mobile interfaces, collaborated with design team to implement pixel-perfect UI components.",
-      technologies: ["React", "Sass", "Figma"],
+      title: "Backend Intern",
+      company: "StackGuardian",
+      period: "Aug 2020 - April 2021",
+      description: "Led Architecture Design for scalable backend systems, Built robust Microservices infrastructure.",
+      technologies: ["Python", "Django", "AWS"],
       icon: <Smartphone className="w-6 h-6 text-white" />,
       color: "bg-purple-500"
+    },
+    {
+      id: 4,
+      title: "Educator & Mentor",
+      company: "Multiple Organizations",
+      period: "2020 - Present",
+      description: "Educative Educator, Microsoft Intern Mentor, Google Code-in Mentor. Helping students break into tech careers.",
+      technologies: ["Teaching", "Mentoring", "Content Creation"],
+      icon: <Code className="w-6 h-6 text-white" />,
+      color: "bg-red-500"
     }
   ];
 

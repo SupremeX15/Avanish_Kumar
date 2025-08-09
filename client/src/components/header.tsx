@@ -18,10 +18,10 @@ export default function Header() {
   ];
 
   const socialLinks = [
-    { href: "#", icon: "fab fa-linkedin", label: "LinkedIn" },
-    { href: "#", icon: "fab fa-github", label: "GitHub" },
+    { href: "https://linkedin.com/in/kushalvijay", icon: "fab fa-linkedin", label: "LinkedIn" },
+    { href: "https://github.com/KushalVijay", icon: "fab fa-github", label: "GitHub" },
     { href: "#", icon: "fab fa-twitter", label: "Twitter" },
-    { href: "#", icon: "fab fa-instagram", label: "Instagram" },
+    { href: "#", icon: "fab fa-instagram", label: "Instagram (275K followers)" },
   ];
 
   useEffect(() => {

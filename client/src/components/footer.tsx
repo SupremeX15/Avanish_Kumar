@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 
 export default function Footer() {
   const socialLinks = [
-    { href: "#", icon: "fab fa-linkedin", label: "LinkedIn" },
-    { href: "#", icon: "fab fa-github", label: "GitHub" },
+    { href: "https://linkedin.com/in/kushalvijay", icon: "fab fa-linkedin", label: "LinkedIn" },
+    { href: "https://github.com/KushalVijay", icon: "fab fa-github", label: "GitHub" },
     { href: "#", icon: "fab fa-twitter", label: "Twitter" },
     { href: "#", icon: "fab fa-instagram", label: "Instagram" }
   ];

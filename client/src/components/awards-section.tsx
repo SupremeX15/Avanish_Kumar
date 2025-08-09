@@ -27,66 +27,57 @@ export default function AwardsSection() {
   const [animatedStats, setAnimatedStats] = useState<Record<number, number>>({});
 
   const stats: Stat[] = [
-    { id: 1, label: "Projects Completed", value: 50, color: "text-blue-600 dark:text-blue-400" },
-    { id: 2, label: "Awards Won", value: 15, color: "text-green-600 dark:text-green-400" },
-    { id: 3, label: "Happy Clients", value: 100, color: "text-purple-600 dark:text-purple-400" },
+    { id: 1, label: "Students Mentored", value: 12000, color: "text-blue-600 dark:text-blue-400" },
+    { id: 2, label: "Audience Reached", value: 500, color: "text-green-600 dark:text-green-400" },
+    { id: 3, label: "Awards Won", value: 15, color: "text-purple-600 dark:text-purple-400" },
     { id: 4, label: "Years Experience", value: 5, color: "text-red-600 dark:text-red-400" }
   ];
 
   const awards: Award[] = [
     {
       id: 1,
-      title: "Best Developer Award",
-      organization: "TechCorp Solutions - 2023",
-      year: "2023",
-      description: "Recognized for outstanding performance and innovative solutions in enterprise development.",
+      title: "PyCon Hong Kong Speaker",
+      organization: "PyCon Hong Kong - 2022",
+      year: "2022",
+      description: "Delivered keynote presentation on AI Agents and modern Python development practices.",
       icon: <Trophy className="w-6 h-6 text-white" />,
       color: "bg-yellow-500"
     },
     {
       id: 2,
-      title: "Innovation Excellence",
-      organization: "Digital Innovations Ltd - 2022",
-      year: "2022", 
-      description: "Awarded for implementing cutting-edge solutions that improved client satisfaction by 40%.",
+      title: "Microsoft Hackathon Winner",
+      organization: "Microsoft - 2020",
+      year: "2020", 
+      description: "First place winner for innovative solution that enhanced productivity for enterprise users.",
       icon: <Medal className="w-6 h-6 text-white" />,
       color: "bg-blue-500"
     },
     {
       id: 3,
-      title: "Rising Star Developer",
-      organization: "StartupTech Inc - 2020",
-      year: "2020",
-      description: "Recognized as the most promising developer for exceptional growth and contribution.",
+      title: "ICPC Regionalist",
+      organization: "ACM-ICPC - 2019",
+      year: "2019",
+      description: "Qualified for regional finals in International Collegiate Programming Contest.",
       icon: <Star className="w-6 h-6 text-white" />,
       color: "bg-green-500"
     },
     {
       id: 4,
-      title: "AWS Certified",
-      organization: "Amazon Web Services - 2023",
+      title: "Azure Fundamentals Certified",
+      organization: "Microsoft Azure - 2023",
       year: "2023",
-      description: "Solutions Architect Associate certification for cloud infrastructure expertise.",
+      description: "Microsoft Azure Fundamentals certification for cloud infrastructure expertise.",
       icon: <Award className="w-6 h-6 text-white" />,
       color: "bg-red-500"
     },
     {
       id: 5,
-      title: "Google Cloud Certified",
+      title: "Google Cloud Platform Certified",
       organization: "Google Cloud Platform - 2022",
       year: "2022",
       description: "Professional Cloud Developer certification for modern cloud applications.",
       icon: <GraduationCap className="w-6 h-6 text-white" />,
       color: "bg-purple-500"
-    },
-    {
-      id: 6,
-      title: "Open Source Contributor",
-      organization: "GitHub - 2019-Present",
-      year: "Present",
-      description: "Active contributor to popular open-source projects with 1000+ stars earned.",
-      icon: <GitBranch className="w-6 h-6 text-white" />,
-      color: "bg-indigo-500"
     }
   ];
 

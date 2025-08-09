@@ -65,27 +65,27 @@ export default function ContactSection() {
   const contactInfo = [
     {
       icon: <Mail className="w-6 h-6 text-white" />,
-      title: "Email",
-      value: "avanish@example.com",
+      title: "Personal Email",
+      value: "vijaykushal8118@gmail.com",
       color: "bg-blue-500"
     },
     {
-      icon: <Phone className="w-6 h-6 text-white" />,
-      title: "Phone", 
-      value: "+1 (555) 123-4567",
+      icon: <Mail className="w-6 h-6 text-white" />,
+      title: "Business Email",
+      value: "kushalvijay.business@gmail.com",
       color: "bg-green-500"
     },
     {
       icon: <MapPin className="w-6 h-6 text-white" />,
       title: "Location",
-      value: "San Francisco, CA",
+      value: "India",
       color: "bg-purple-500"
     }
   ];
 
   const socialLinks = [
-    { href: "#", icon: "fab fa-linkedin", color: "bg-blue-600 hover:bg-blue-700", label: "LinkedIn" },
-    { href: "#", icon: "fab fa-github", color: "bg-gray-800 dark:bg-gray-600 hover:bg-gray-900 dark:hover:bg-gray-500", label: "GitHub" },
+    { href: "https://linkedin.com/in/kushalvijay", icon: "fab fa-linkedin", color: "bg-blue-600 hover:bg-blue-700", label: "LinkedIn" },
+    { href: "https://github.com/KushalVijay", icon: "fab fa-github", color: "bg-gray-800 dark:bg-gray-600 hover:bg-gray-900 dark:hover:bg-gray-500", label: "GitHub" },
     { href: "#", icon: "fab fa-twitter", color: "bg-blue-400 hover:bg-blue-500", label: "Twitter" },
     { href: "#", icon: "fab fa-instagram", color: "bg-pink-500 hover:bg-pink-600", label: "Instagram" }
   ];
