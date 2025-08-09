@@ -70,13 +70,13 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <motion.h1
-              className="text-5xl lg:text-7xl font-bold mb-6"
+              className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6"
               initial={{ opacity: 0, y: 30 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               <motion.span 
-                className="text-white inline-block"
+                className="text-white inline-block mr-4"
                 initial={{ opacity: 0, x: -30, rotateY: -90 }}
                 animate={isVisible ? { opacity: 1, x: 0, rotateY: 0 } : {}}
                 transition={{ duration: 1, delay: 0.6, ease: "backOut" }}
@@ -84,7 +84,7 @@ export default function HeroSection() {
                 Avanish
               </motion.span>
               <motion.span 
-                className="block portfolio-text-gradient inline-block"
+                className="portfolio-text-gradient inline-block"
                 initial={{ opacity: 0, x: 30, rotateY: 90 }}
                 animate={isVisible ? { opacity: 1, x: 0, rotateY: 0 } : {}}
                 transition={{ duration: 1, delay: 0.8, ease: "backOut" }}
