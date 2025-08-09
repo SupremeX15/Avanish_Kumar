@@ -162,7 +162,7 @@ export default function HeroSection() {
               transition={{ duration: 0.3 }}
             >
               <motion.img
-                src="/attached_assets/ProfilePic_1754754782698.jpg"
+                src="/attached_assets/ProfilePic_1754755104202.jpg"
                 alt="Professional portrait of Avanish Kumar"
                 className="rounded-full shadow-2xl w-80 h-80 object-cover object-center ring-4 ring-white/10"
                 loading="lazy"
