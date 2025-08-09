@@ -52,12 +52,10 @@ export default function AboutSection() {
           >
             <h2 className="text-4xl font-bold mb-6">About Me</h2>
             <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              Software Engineer and Content Creator passionate about AI Agents, Android Development, and helping others grow in tech. 
-              Currently exploring building AI Agents from scratch and using scalable SaaS solutions.
+              Game & Web Developer passionate about building interactive worlds and high-performing web applications. With skills spanning from game mechanics and 3D environments to responsive web design and modern frameworks, I focus on creating digital experiences that are both functional and visually engaging. My work blends creativity with technical precision, ensuring every project leaves a lasting impact.
             </p>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Active community participant organizing seminars, workshops, and hackathons. 
-              Dedicated to empowering the next generation of tech professionals through mentorship and educational content.
+              Beyond coding, I actively participate in hackathons, collaborative projects, and tech communities. I enjoy sharing knowledge, exploring emerging technologies. For me, every project is an opportunity to learn, grow, and craft something remarkable.
             </p>
 
             {/* Skills */}
