@@ -162,9 +162,9 @@ export default function HeroSection() {
               transition={{ duration: 0.3 }}
             >
               <motion.img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=1000"
+                src="/attached_assets/ProfilePic_1754754782698.jpg"
                 alt="Professional portrait of Avanish Kumar"
-                className="rounded-2xl shadow-2xl w-80 h-96 object-cover object-center ring-4 ring-white/10"
+                className="rounded-full shadow-2xl w-80 h-80 object-cover object-center ring-4 ring-white/10"
                 loading="lazy"
                 initial={{ rotateY: 15 }}
                 animate={{ rotateY: 0 }}
