@@ -3,10 +3,19 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import FloatingParticles from "@/components/floating-particles";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { useTypewriter } from "@/hooks/use-typewriter";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useIntersectionObserver(sectionRef);
+  
+  const typewriterText = useTypewriter({
+    texts: ["Game Developer", "Web Developer"],
+    speed: 100,
+    delayBetweenTexts: 2000,
+    deleteSpeed: 50,
+    loop: true
+  });
 
   const handleNavClick = (href: string) => {
     const element = document.querySelector(href);
@@ -42,12 +51,13 @@ export default function HeroSection() {
             </motion.h1>
             
             <motion.h2
-              className="text-2xl lg:text-3xl font-light text-gray-300 mb-6"
+              className="text-2xl lg:text-3xl font-light text-gray-300 mb-6 min-h-[2.5rem] lg:min-h-[3rem]"
               initial={{ opacity: 0, y: 30 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              Web Developer
+              {typewriterText}
+              <span className="animate-pulse text-white">|</span>
             </motion.h2>
             
             <motion.p
