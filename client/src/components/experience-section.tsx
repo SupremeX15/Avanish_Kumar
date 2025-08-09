@@ -22,7 +22,7 @@ export default function ExperienceSection() {
   const experiences: Experience[] = [
     {
       id: 1,
-      title: "Software Engineer 2",
+      title: "💻 Software Engineer 2",
       company: "Microsoft",
       period: "March 2024 - Present",
       description: "Improved First Login Boot Performance 35-40%, Shipped App Boot Infrastructure for enhanced user experience.",
@@ -32,7 +32,7 @@ export default function ExperienceSection() {
     },
     {
       id: 2,
-      title: "Software Engineer",
+      title: "⚡ Software Engineer",
       company: "Microsoft",
       period: "July 2021 - March 2024",
       description: "Enhanced Sign-In experience for 100M+ users, Led comprehensive rebranding effort across multiple platforms.",
@@ -42,7 +42,7 @@ export default function ExperienceSection() {
     },
     {
       id: 3,
-      title: "Backend Intern",
+      title: "🔧 Backend Intern",
       company: "StackGuardian",
       period: "Aug 2020 - April 2021",
       description: "Led Architecture Design for scalable backend systems, Built robust Microservices infrastructure.",
@@ -52,7 +52,7 @@ export default function ExperienceSection() {
     },
     {
       id: 4,
-      title: "Educator & Mentor",
+      title: "🎓 Educator & Mentor",
       company: "Multiple Organizations",
       period: "2020 - Present",
       description: "Educative Educator, Microsoft Intern Mentor, Google Code-in Mentor. Helping students break into tech careers.",
