@@ -16,8 +16,8 @@ export default function AboutSection() {
 
   const skills = {
     ai_tech: ["AI Agents", "GitHub Copilot", "Python", "C++"],
-    development: ["Java", "Kotlin", "Android SDK", "Django", "Flask"],
-    cloud_data: ["Azure", "AWS", "SQL", "NoSQL", "Microservices"]
+    development: ["Unreal Engine", "Blender", "3D Asset Integration", "Blueprints"],
+    cloud_data: ["SQL", "Node.js", "REST API", "Express.js", "Git"]
   };
 
   return (
@@ -36,9 +36,9 @@ export default function AboutSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <img
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600"
-              alt="Modern workspace with development setup"
-              className="rounded-xl shadow-lg w-full h-auto"
+              src="/attached_assets/AboutMe.png"
+              alt="About Me"
+              className="rounded-xl shadow-lg w-full h-full max-h-[500px] object-cover object-center"
               loading="lazy"
             />
           </motion.div>

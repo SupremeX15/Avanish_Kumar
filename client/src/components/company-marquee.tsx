@@ -1,19 +1,21 @@
 import { motion } from "framer-motion";
 
 export default function CompanyMarquee() {
-  const companies = [
-    { name: "Microsoft", logo: "🏢" },
-    { name: "StackGuardian", logo: "🛡️" },
-    { name: "Educative", logo: "📚" },
-    { name: "Google", logo: "🌐" },
-    { name: "Azure", logo: "☁️" },
-    { name: "AWS", logo: "🔧" },
-    { name: "PyCon", logo: "🐍" },
+  const skills = [
+    { name: "Web Development", logo: "🌐" },
+    { name: "Unreal Engine 5", logo: "🎮" },
+    { name: "Cybersecurity", logo: "🔒" },
+    { name: "CPP", logo: "🧮" },
+    { name: "Game Development", logo: "🎮" },
+    { name: "Generative AI", logo: "🤖" },
     { name: "GitHub", logo: "🐱" },
+    { name: "Graphic Design", logo: "🎨" },
+    { name: "UI/UX Design", logo: "📱" },
+    { name: "Artificial Intelligence", logo: "🧠" },
   ];
 
-  // Duplicate companies array for seamless loop
-  const duplicatedCompanies = [...companies, ...companies];
+  // Duplicate skills array for seamless loop
+  const duplicatedSkills = [...skills, ...skills];
 
   return (
     <section className="py-16 bg-background overflow-hidden">
@@ -26,14 +28,12 @@ export default function CompanyMarquee() {
           viewport={{ once: true }}
         >
           <h3 className="text-2xl font-bold text-muted-foreground">
-            Places I have worked in the past
+            My Skills & Technologies
           </h3>
         </motion.div>
         
-        <div className="relative">
-          {/* Gradient overlays for smooth edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent z-10"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent z-10"></div>
+        <div className="relative overflow-hidden">
+          {/* Removed the gradient overlays that were causing the box issue */}
           
           <motion.div
             className="flex items-center space-x-12"
@@ -46,16 +46,16 @@ export default function CompanyMarquee() {
               ease: "linear"
             }}
           >
-            {duplicatedCompanies.map((company, index) => (
+            {duplicatedSkills.map((skill, index) => (
               <motion.div
-                key={`${company.name}-${index}`}
+                key={`${skill.name}-${index}`}
                 className="flex items-center space-x-4 bg-card px-6 py-4 rounded-lg shadow-sm hover:shadow-md transition-shadow whitespace-nowrap min-w-fit"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <span className="text-3xl">{company.logo}</span>
+                <span className="text-3xl">{skill.logo}</span>
                 <span className="text-lg font-semibold text-foreground">
-                  {company.name}
+                  {skill.name}
                 </span>
               </motion.div>
             ))}

@@ -22,43 +22,33 @@ export default function ExperienceSection() {
   const experiences: Experience[] = [
     {
       id: 1,
-      title: "💻 Software Engineer 2",
-      company: "Microsoft",
-      period: "March 2024 - Present",
-      description: "Improved First Login Boot Performance 35-40%, Shipped App Boot Infrastructure for enhanced user experience.",
-      technologies: ["C++", "Azure", "Performance Optimization"],
-      icon: <Code className="w-6 h-6 text-white" />,
-      color: "bg-blue-500"
+      title: "🎮 Graphics Design",
+      company: "Game Development",
+      period: "2025 – Present",
+      description: "Currently developing open-world games inspired by BitRush and Sparrow Island. Focusing on immersive gameplay, realistic environments, and interactive NPC systems using Unreal Engine 5.",
+      technologies: ["Unreal Engine 5", "Game Design", "Level Design"],
+      icon: <Smartphone className="w-6 h-6 text-white" />,
+      color: "bg-purple-500"
     },
     {
       id: 2,
-      title: "⚡ Software Engineer",
-      company: "Microsoft",
-      period: "July 2021 - March 2024",
-      description: "Enhanced Sign-In experience for 100M+ users, Led comprehensive rebranding effort across multiple platforms.",
-      technologies: ["Java", "Azure", "Microservices"],
+      title: "💻 Web Development Enthusiast",
+      company: "Self-Learning",
+      period: "2024",
+      description: "Currently learning Frontend like HTML, CSS, JavaScript, Express.js, tailwind and Backend - SQL, Node.js other databases to design responsive, high-performance applications. Creating scalable solutions that combine functionality with great user experience.",
+      technologies: ["React", "Tailwind", "Node.js"],
       icon: <Laptop className="w-6 h-6 text-white" />,
       color: "bg-green-500"
     },
     {
       id: 3,
-      title: "🔧 Backend Intern",
-      company: "StackGuardian",
-      period: "Aug 2020 - April 2021",
-      description: "Led Architecture Design for scalable backend systems, Built robust Microservices infrastructure.",
-      technologies: ["Python", "Django", "AWS"],
-      icon: <Smartphone className="w-6 h-6 text-white" />,
-      color: "bg-purple-500"
-    },
-    {
-      id: 4,
-      title: "🎓 Educator & Mentor",
-      company: "Multiple Organizations",
-      period: "2020 - Present",
-      description: "Educative Educator, Microsoft Intern Mentor, Google Code-in Mentor. Helping students break into tech careers.",
-      technologies: ["Teaching", "Mentoring", "Content Creation"],
+      title: "🎓 Madan Mohan Malaviya University of Technology",
+      company: "University",
+      period: "2024",
+      description: "Learning the fundamentals of programming, web development and core computer science concepts. Attended workshops on web development, AI tools, and emerging technologies for students. Guided peers in building hands-on projects and enhancing their technical skills.",
+      technologies: ["Leadership", "Public Speaking", "Coding"],
       icon: <Code className="w-6 h-6 text-white" />,
-      color: "bg-red-500"
+      color: "bg-blue-500"
     }
   ];
 
@@ -89,8 +79,8 @@ export default function ExperienceSection() {
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <h2 className="text-4xl font-bold mb-4">Professional Experience</h2>
-          <p className="text-xl text-muted-foreground">My journey through the tech industry</p>
+          <h2 className="text-4xl font-bold mb-4">Experience</h2>
+          <p className="text-xl text-muted-foreground">My educational and development journey</p>
         </motion.div>
 
         <div className="max-w-4xl mx-auto">

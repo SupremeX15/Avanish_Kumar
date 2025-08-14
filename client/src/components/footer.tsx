@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 
 export default function Footer() {
   const socialLinks = [
-    { href: "https://linkedin.com/in/kushalvijay", icon: "fab fa-linkedin", label: "LinkedIn" },
-    { href: "https://github.com/KushalVijay", icon: "fab fa-github", label: "GitHub" },
+    { href: "https://www.linkedin.com/in/avanish-kumar-52a00b328/", icon: "fab fa-linkedin", label: "LinkedIn" },
+    { href: "https://github.com/SupremeX15", icon: "fab fa-github", label: "GitHub" },
     { href: "#", icon: "fab fa-twitter", label: "Twitter" },
-    { href: "#", icon: "fab fa-instagram", label: "Instagram" }
+    { href: "https://www.instagram.com/wiz.avanish/?igsh=bHdydHFjY3lwejRx#", icon: "fab fa-instagram", label: "Instagram" }
   ];
 
   return (

@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -95,6 +97,41 @@
   .glass-effect {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .nav-item-animation {
+    position: relative;
+  }
+  
+  .nav-item-animation::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #29e014;
+    transition: width 0.3s ease;
+  }
+  
+  .nav-item-animation.active {
+    color: #29e014 !important;
+  }
+  
+  .nav-item-animation:hover::after {
+    width: 100%;
+  }
+  
+  /* Mobile responsive styles */
+  @media (max-width: 640px) {
+    .nav-item-animation::after {
+      height: 1px;
+      bottom: -2px;
+    }
+    
+    .portfolio-text-gradient {
+      font-size: 1.25rem;
+    }
   }
   
   .hover-lift {

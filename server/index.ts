@@ -1,4 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
+import path from "path";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -39,6 +40,8 @@ app.use((req, res, next) => {
 (async () => {
   const server = await registerRoutes(app);
 
+
+
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
@@ -47,6 +50,11 @@ app.use((req, res, next) => {
     throw err;
   });
 
+  // Serve attached_assets directory BEFORE Vite setup to ensure it takes precedence
+  app.use('/attached_assets', express.static(path.resolve(process.cwd(), 'attached_assets')));
+  // Also serve root-level images
+  app.use('/', express.static(process.cwd()));
+  
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
   // doesn't interfere with the other routes
@@ -61,11 +69,13 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || '5000', 10);
+  const isWindows = process.platform === 'win32';
+  const host = process.env.HOST || (isWindows ? '127.0.0.1' : '0.0.0.0');
+
   server.listen({
     port,
-    host: "0.0.0.0",
-    reusePort: true,
+    host,
   }, () => {
-    log(`serving on port ${port}`);
+    log(`serving on http://${host}:${port}`);
   });
 })();

@@ -1,0 +1,979 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avanish Kumar - Web Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'charcoal': '#1A1A1A',
+                        'slate': '#374151',
+                        'light-gray': '#9CA3AF'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fadeInUp': 'fadeInUp 0.8s ease-out forwards',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out forwards',
+                        'slideInRight': 'slideInRight 0.8s ease-out forwards',
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #374151, #6B7280);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #FFFFFF, #9CA3AF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dark .particle {
+            background: linear-gradient(45deg, #6B7280, #9CA3AF);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #6B7280, #9CA3AF);
+            z-index: 9999;
+            transition: width 0.2s ease;
+        }
+    </style>
+</head>
+<body class="font-inter bg-white dark:bg-black text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+    
+    <!-- Fixed Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-effect bg-white/80 dark:bg-black/80 border-b border-gray-200 dark:border-gray-800">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="text-2xl font-bold">
+                    <span class="gradient-text">Portfolio</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Home</a>
+                    <a href="#about" class="nav-link hover:text-gray-600 dark:hover:text-gray-300 transition-colors">About</a>
+                    <a href="#projects" class="nav-link hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Projects</a>
+                    <a href="#experience" class="nav-link hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Experience</a>
+                    <a href="#awards" class="nav-link hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Awards</a>
+                    <a href="#contact" class="nav-link hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Contact</a>
+                </div>
+                
+                <!-- Theme Toggle & Social -->
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    
+                    <div class="hidden md:flex space-x-3">
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden p-2">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200 dark:border-gray-800">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="#home" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Home</a>
+                    <a href="#about" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">About</a>
+                    <a href="#projects" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Projects</a>
+                    <a href="#experience" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Experience</a>
+                    <a href="#awards" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Awards</a>
+                    <a href="#contact" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Contact</a>
+                    
+                    <div class="flex space-x-4 pt-4 border-t border-gray-200 dark:border-gray-800">
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-black via-charcoal to-slate dark:from-black dark:via-gray-900 dark:to-gray-800">
+        <!-- Floating Particles -->
+        <div class="particle w-4 h-4 top-20 left-10 opacity-60" style="animation-delay: 0s;"></div>
+        <div class="particle w-6 h-6 top-40 right-20 opacity-40" style="animation-delay: 2s;"></div>
+        <div class="particle w-3 h-3 top-60 left-1/4 opacity-50" style="animation-delay: 4s;"></div>
+        <div class="particle w-5 h-5 bottom-40 right-1/3 opacity-30" style="animation-delay: 1s;"></div>
+        <div class="particle w-2 h-2 bottom-20 left-20 opacity-60" style="animation-delay: 3s;"></div>
+        
+        <div class="container mx-auto px-6 py-20 pt-28">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Content -->
+                <div class="reveal">
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6">
+                        <span class="text-white">Avanish</span>
+                        <span class="block gradient-text">Kumar</span>
+                    </h1>
+                    <h2 class="text-2xl lg:text-3xl font-light text-gray-300 mb-6">Web Developer</h2>
+                    <p class="text-lg text-gray-400 mb-8 max-w-lg leading-relaxed">
+                        Crafting exceptional digital experiences with modern technologies. Passionate about clean code, innovative solutions, and bringing ideas to life.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#projects" class="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors">
+                            View My Work
+                        </a>
+                        <a href="#contact" class="border border-white text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition-colors">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Portrait Image -->
+                <div class="reveal flex justify-center lg:justify-end">
+                    <!-- Professional business portrait of a confident developer in modern office setting -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=1000" 
+                         alt="Professional portrait of Avanish Kumar" 
+                         class="rounded-2xl shadow-2xl w-80 h-96 object-cover object-center ring-4 ring-white/10">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-gray-900 relative">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Background Image -->
+                <div class="reveal order-2 lg:order-1">
+                    <!-- Modern minimalist workspace with laptop and development tools -->
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Modern workspace with development setup" 
+                         class="rounded-xl shadow-lg w-full h-auto">
+                </div>
+                
+                <!-- Content -->
+                <div class="reveal order-1 lg:order-2">
+                    <h2 class="text-4xl font-bold mb-6">About Me</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        I'm a passionate web developer with over 5 years of experience creating digital solutions that make a difference. 
+                        My journey in technology started with curiosity and has evolved into a dedicated career focused on innovation and excellence.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+                        I specialize in full-stack development, with expertise in modern JavaScript frameworks, responsive design, 
+                        and performance optimization. I believe in writing clean, maintainable code and creating user experiences that delight.
+                    </p>
+                    
+                    <!-- Skills -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
+                            <h4 class="font-semibold mb-2">Frontend</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">React</span>
+                                <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">Vue.js</span>
+                                <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">TypeScript</span>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
+                            <h4 class="font-semibold mb-2">Backend</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">Node.js</span>
+                                <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">Python</span>
+                                <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="bg-black dark:bg-white text-white dark:text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+                        Let's Work Together
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white dark:bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 reveal">Featured Projects</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 reveal">A showcase of my latest work and creative solutions</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex justify-center mb-12 reveal">
+                <div class="flex space-x-4 bg-gray-100 dark:bg-gray-800 p-2 rounded-lg">
+                    <button class="filter-btn active px-6 py-2 rounded-lg font-medium transition-colors" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-lg font-medium transition-colors" data-filter="web">Web Apps</button>
+                    <button class="filter-btn px-6 py-2 rounded-lg font-medium transition-colors" data-filter="mobile">Mobile</button>
+                    <button class="filter-btn px-6 py-2 rounded-lg font-medium transition-colors" data-filter="ui">UI/UX</button>
+                </div>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card reveal hover-lift bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg" data-category="web">
+                    <!-- Web development showcase with modern dashboard interface -->
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                         alt="E-commerce platform project showcase" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Full-stack e-commerce solution with React, Node.js, and Stripe integration. Features include user authentication, product management, and order processing.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">React</span>
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">Node.js</span>
+                            <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs px-2 py-1 rounded">MongoDB</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card reveal hover-lift bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg" data-category="mobile">
+                    <!-- Mobile app design mockup on smartphone screen -->
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                         alt="Task management mobile app interface" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Task Management App</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            React Native mobile application for productivity management with real-time synchronization, notifications, and team collaboration features.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">React Native</span>
+                            <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs px-2 py-1 rounded">Firebase</span>
+                            <span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs px-2 py-1 rounded">Redux</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card reveal hover-lift bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg" data-category="web">
+                    <!-- Analytics dashboard with charts and data visualization -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                         alt="Data analytics dashboard interface" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Analytics Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Real-time data visualization platform built with Vue.js and D3.js. Features interactive charts, custom filters, and export capabilities.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">Vue.js</span>
+                            <span class="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 text-xs px-2 py-1 rounded">D3.js</span>
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">TypeScript</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card reveal hover-lift bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg" data-category="ui">
+                    <!-- UI/UX design mockup with modern interface elements -->
+                    <img src="https://images.unsplash.com/photo-1586717799252-bd134ad00e26?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                         alt="Social media platform design mockup" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Social Media Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Complete UI/UX design and frontend development for a modern social media platform with emphasis on user engagement and accessibility.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 text-xs px-2 py-1 rounded">Figma</span>
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">React</span>
+                            <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs px-2 py-1 rounded">Tailwind</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card reveal hover-lift bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg" data-category="web">
+                    <!-- Portfolio website design with clean modern layout -->
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                         alt="Business website with professional layout" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Corporate Website</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Professional corporate website with CMS integration, SEO optimization, and multilingual support for international business presence.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-2 py-1 rounded">Next.js</span>
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">Strapi</span>
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">PostgreSQL</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card reveal hover-lift bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg" data-category="mobile">
+                    <!-- Fitness tracking app interface on mobile device -->
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=500" 
+                         alt="Fitness tracking mobile application" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Fitness Tracker</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Health and fitness tracking application with workout plans, progress monitoring, and social features to motivate users towards their goals.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">Flutter</span>
+                            <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs px-2 py-1 rounded">Firebase</span>
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">HealthKit</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Demo
+                            </a>
+                            <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 reveal">Professional Experience</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 reveal">My journey through the tech industry</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-8 md:left-1/2 transform md:-translate-x-0.5 w-0.5 h-full bg-gray-300 dark:bg-gray-600"></div>
+                    
+                    <!-- Experience Item 1 -->
+                    <div class="reveal flex items-center mb-12">
+                        <div class="flex-shrink-0 w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center relative z-10 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                            <i class="fas fa-code text-white text-xl"></i>
+                        </div>
+                        <div class="ml-8 md:ml-0 md:w-5/12 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover-lift">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Senior Full-Stack Developer</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">2022 - Present</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">TechCorp Solutions</h4>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Leading development of enterprise-level web applications, mentoring junior developers, and implementing best practices for scalable architecture.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">React</span>
+                                <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">Node.js</span>
+                                <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs px-2 py-1 rounded">AWS</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 2 -->
+                    <div class="reveal flex items-center mb-12 md:flex-row-reverse">
+                        <div class="flex-shrink-0 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center relative z-10 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                            <i class="fas fa-laptop-code text-white text-xl"></i>
+                        </div>
+                        <div class="ml-8 md:ml-0 md:w-5/12 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover-lift">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Full-Stack Developer</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">2020 - 2022</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">Digital Innovations Ltd</h4>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Developed and maintained multiple client projects, specialized in e-commerce solutions and API integrations with focus on performance optimization.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs px-2 py-1 rounded">Vue.js</span>
+                                <span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs px-2 py-1 rounded">Laravel</span>
+                                <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 3 -->
+                    <div class="reveal flex items-center mb-12">
+                        <div class="flex-shrink-0 w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center relative z-10 md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
+                            <i class="fas fa-mobile-alt text-white text-xl"></i>
+                        </div>
+                        <div class="ml-8 md:ml-0 md:w-5/12 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover-lift">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Frontend Developer</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">2019 - 2020</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-purple-600 dark:text-purple-400 mb-2">StartupTech Inc</h4>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Built responsive web applications and mobile interfaces, collaborated with design team to implement pixel-perfect UI components.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded">React</span>
+                                <span class="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 text-xs px-2 py-1 rounded">Sass</span>
+                                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-2 py-1 rounded">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Awards Section -->
+    <section id="awards" class="py-20 bg-white dark:bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 reveal">Awards & Achievements</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 reveal">Recognition for excellence and innovation</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Achievement Stats -->
+                <div class="text-center reveal">
+                    <div class="counter text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2" data-target="50">0</div>
+                    <p class="text-gray-600 dark:text-gray-400">Projects Completed</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="counter text-4xl font-bold text-green-600 dark:text-green-400 mb-2" data-target="15">0</div>
+                    <p class="text-gray-600 dark:text-gray-400">Awards Won</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="counter text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2" data-target="100">0</div>
+                    <p class="text-gray-600 dark:text-gray-400">Happy Clients</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="counter text-4xl font-bold text-red-600 dark:text-red-400 mb-2" data-target="5">0</div>
+                    <p class="text-gray-600 dark:text-gray-400">Years Experience</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Award 1 -->
+                <div class="reveal hover-lift bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Best Developer Award</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">TechCorp Solutions - 2023</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500">
+                        Recognized for outstanding performance and innovative solutions in enterprise development.
+                    </p>
+                </div>
+                
+                <!-- Award 2 -->
+                <div class="reveal hover-lift bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-medal text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Innovation Excellence</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Digital Innovations Ltd - 2022</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500">
+                        Awarded for implementing cutting-edge solutions that improved client satisfaction by 40%.
+                    </p>
+                </div>
+                
+                <!-- Award 3 -->
+                <div class="reveal hover-lift bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Rising Star Developer</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">StartupTech Inc - 2020</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500">
+                        Recognized as the most promising developer for exceptional growth and contribution.
+                    </p>
+                </div>
+                
+                <!-- Certification 1 -->
+                <div class="reveal hover-lift bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">AWS Certified</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Amazon Web Services - 2023</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500">
+                        Solutions Architect Associate certification for cloud infrastructure expertise.
+                    </p>
+                </div>
+                
+                <!-- Certification 2 -->
+                <div class="reveal hover-lift bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Google Cloud Certified</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Google Cloud Platform - 2022</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500">
+                        Professional Cloud Developer certification for modern cloud applications.
+                    </p>
+                </div>
+                
+                <!-- Achievement -->
+                <div class="reveal hover-lift bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+                    <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code-branch text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Open Source Contributor</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">GitHub - 2019-Present</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500">
+                        Active contributor to popular open-source projects with 1000+ stars earned.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 reveal">Let's Work Together</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 reveal">Ready to bring your ideas to life? Let's start a conversation.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+                <!-- Contact Info -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold mb-8">Get In Touch</h3>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-600 dark:text-gray-400">avanish@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Location</h4>
+                                <p class="text-gray-600 dark:text-gray-400">San Francisco, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div>
+                        <h4 class="font-semibold mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-800 dark:bg-gray-600 rounded-lg flex items-center justify-center text-white hover:bg-gray-900 dark:hover:bg-gray-500 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-400 rounded-lg flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-pink-500 rounded-lg flex items-center justify-center text-white hover:bg-pink-600 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <form class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div class="floating-label relative">
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-transparent focus:outline-none focus:border-blue-500 peer" placeholder=" " required>
+                                <label for="name" class="absolute left-4 top-3 text-gray-500 dark:text-gray-400 transition-all duration-200 peer-focus:text-blue-500 peer-focus:text-sm peer-focus:-translate-y-6 peer-focus:px-2 peer-focus:bg-white dark:peer-focus:bg-gray-800 peer-valid:text-sm peer-valid:-translate-y-6 peer-valid:px-2 peer-valid:bg-white dark:peer-valid:bg-gray-800">Your Name</label>
+                            </div>
+                            
+                            <div class="floating-label relative">
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-transparent focus:outline-none focus:border-blue-500 peer" placeholder=" " required>
+                                <label for="email" class="absolute left-4 top-3 text-gray-500 dark:text-gray-400 transition-all duration-200 peer-focus:text-blue-500 peer-focus:text-sm peer-focus:-translate-y-6 peer-focus:px-2 peer-focus:bg-white dark:peer-focus:bg-gray-800 peer-valid:text-sm peer-valid:-translate-y-6 peer-valid:px-2 peer-valid:bg-white dark:peer-valid:bg-gray-800">Your Email</label>
+                            </div>
+                        </div>
+                        
+                        <div class="floating-label relative mb-6">
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-transparent focus:outline-none focus:border-blue-500 peer" placeholder=" " required>
+                            <label for="subject" class="absolute left-4 top-3 text-gray-500 dark:text-gray-400 transition-all duration-200 peer-focus:text-blue-500 peer-focus:text-sm peer-focus:-translate-y-6 peer-focus:px-2 peer-focus:bg-white dark:peer-focus:bg-gray-800 peer-valid:text-sm peer-valid:-translate-y-6 peer-valid:px-2 peer-valid:bg-white dark:peer-valid:bg-gray-800">Subject</label>
+                        </div>
+                        
+                        <div class="floating-label relative mb-6">
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-transparent focus:outline-none focus:border-blue-500 peer resize-none" placeholder=" " required></textarea>
+                            <label for="message" class="absolute left-4 top-3 text-gray-500 dark:text-gray-400 transition-all duration-200 peer-focus:text-blue-500 peer-focus:text-sm peer-focus:-translate-y-6 peer-focus:px-2 peer-focus:bg-white dark:peer-focus:bg-gray-800 peer-valid:text-sm peer-valid:-translate-y-6 peer-valid:px-2 peer-valid:bg-white dark:peer-valid:bg-gray-800">Your Message</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-black dark:bg-white text-white dark:text-black py-3 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-black dark:bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="text-2xl font-bold mb-4">
+                    <span class="gradient-text">Avanish Kumar</span>
+                </div>
+                <p class="text-gray-400 mb-6">Crafting digital experiences with passion and precision</p>
+                
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-500">© 2024 Avanish Kumar. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const html = document.documentElement;
+            
+            // Check for saved theme preference or default to light mode
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                html.classList.toggle('dark', savedTheme === 'dark');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth Scrolling for Navigation Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close mobile menu if open
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Scroll Progress Indicator
+            const progressBar = document.querySelector('.progress-bar');
+            window.addEventListener('scroll', () => {
+                const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+                progressBar.style.width = `${scrolled}%`;
+            });
+            
+            // Intersection Observer for Reveal Animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all reveal elements
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Counter Animation
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        let current = 0;
+                        const increment = target / 50;
+                        
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                counter.textContent = Math.ceil(current);
+                                setTimeout(updateCounter, 50);
+                            } else {
+                                counter.textContent = target;
+                            }
+                        };
+                        
+                        updateCounter();
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            });
+            
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+            
+            // Project Filter Functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-black', 'text-white', 'dark:bg-white', 'dark:text-black');
+                        btn.classList.add('text-gray-600', 'dark:text-gray-400', 'hover:text-black', 'dark:hover:text-white');
+                    });
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active', 'bg-black', 'text-white', 'dark:bg-white', 'dark:text-black');
+                    button.classList.remove('text-gray-600', 'dark:text-gray-400', 'hover:text-black', 'dark:hover:text-white');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.classList.add('active');
+                            }, 100);
+                        } else {
+                            card.classList.remove('active');
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Initialize first filter button as active
+            if (filterButtons.length > 0) {
+                filterButtons[0].classList.add('active', 'bg-black', 'text-white', 'dark:bg-white', 'dark:text-black');
+            }
+            
+            // Form Validation and Submission
+            const contactForm = document.querySelector('#contact form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement form submission logic
+                    alert('Thank you for your message! I\'ll get back to you soon.');
+                    this.reset();
+                });
+            }
+            
+            // Add active navigation highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-blue-600', 'dark:text-blue-400');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('text-blue-600', 'dark:text-blue-400');
+                            }
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.3
+            });
+            
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+            
+        })();
+    </script>
+</body>
+</html>

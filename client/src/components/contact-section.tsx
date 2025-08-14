@@ -66,13 +66,13 @@ export default function ContactSection() {
     {
       icon: <Mail className="w-6 h-6 text-white" />,
       title: "Personal Email",
-      value: "vijaykushal8118@gmail.com",
+      value: "supremexwiz15@gmail.com",
       color: "bg-blue-500"
     },
     {
       icon: <Mail className="w-6 h-6 text-white" />,
       title: "Business Email",
-      value: "kushalvijay.business@gmail.com",
+      value: "202401319@mmmut.ac.in",
       color: "bg-green-500"
     },
     {
@@ -84,10 +84,10 @@ export default function ContactSection() {
   ];
 
   const socialLinks = [
-    { href: "https://linkedin.com/in/kushalvijay", icon: "fab fa-linkedin", color: "bg-blue-600 hover:bg-blue-700", label: "LinkedIn" },
-    { href: "https://github.com/KushalVijay", icon: "fab fa-github", color: "bg-gray-800 dark:bg-gray-600 hover:bg-gray-900 dark:hover:bg-gray-500", label: "GitHub" },
+    { href: "https://www.linkedin.com/in/avanish-kumar-52a00b328/", icon: "fab fa-linkedin", color: "bg-blue-600 hover:bg-blue-700", label: "LinkedIn" },
+    { href: "https://github.com/SupremeX15", icon: "fab fa-github", color: "bg-gray-800 dark:bg-gray-600 hover:bg-gray-900 dark:hover:bg-gray-500", label: "GitHub" },
     { href: "#", icon: "fab fa-twitter", color: "bg-blue-400 hover:bg-blue-500", label: "Twitter" },
-    { href: "#", icon: "fab fa-instagram", color: "bg-pink-500 hover:bg-pink-600", label: "Instagram" }
+    { href: "https://www.instagram.com/wiz.avanish/?igsh=bHdydHFjY3lwejRx#", icon: "fab fa-instagram", color: "bg-pink-500 hover:bg-pink-600", label: "Instagram" }
   ];
 
   return (
