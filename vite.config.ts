@@ -17,7 +17,7 @@ export default defineConfig({
         ]
       : []),
   ],
-  base: "/Avanish-Portfolio",
+
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
