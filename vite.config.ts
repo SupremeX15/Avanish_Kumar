@@ -17,7 +17,7 @@ export default defineConfig({
         ]
       : []),
   ],
-  base: "/Avanish-GAME-DEV",
+  base: "/Avanish-GameDev",
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
